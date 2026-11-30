@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="A networking student's personal homepage about streaming images with Python and comparing TCP and UDP.">
+  <title>Network notebook · A student's homepage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Network notebook</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#project">Project</a>
+      <a class="profile" href="https://github.com/2246885498-stack">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section id="about" class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">How a picture<br><em>travels.</em></h1>
+        <p>I’m a student studying computer networks. I like following an image from the program that sends it to the screen that displays it.</p>
+        <a class="project-link" href="#project">Explore my project <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="diagram" role="img" aria-label="Illustration of a picture moving from a sender to a receiver as a sequence of packets.">
+        <div class="route" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="station send" aria-hidden="true"><div class="station-bar"><span class="lamp"></span>Sender</div><div class="landscape"><i class="sun"></i><i class="ridge far"></i><i class="ridge near"></i></div></div>
+        <div class="station receive" aria-hidden="true"><div class="station-bar"><span class="lamp"></span>Receiver</div><div class="landscape"><i class="sun"></i><i class="ridge far"></i><i class="ridge near"></i></div></div>
+      </figure>
+    </section>
+
+    <section id="project" class="project" aria-labelledby="project-title">
+      <div class="project-intro">
+        <h2 id="project-title">Streaming a video<br>in Python</h2>
+        <p>I sent the same short clip using TCP and UDP, then looked at the traffic in Wireshark. I wanted to see what each receiver had to do before it could show a frame.</p>
+      </div>
+      <div class="protocols">
+        <article>
+          <h3><span class="flow tcp" aria-hidden="true"></span>TCP</h3>
+          <p>TCP delivers an ordered stream of bytes. My receiver needs to know where one picture ends before it can begin decoding the next.</p>
+        </article>
+        <article>
+          <h3><span class="flow udp" aria-hidden="true"></span>UDP</h3>
+          <p>UDP delivers individual datagrams. When a picture spans several of them, a single missing piece can prevent the receiver from displaying that picture.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="foot wrap"><span>Network notebook</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
