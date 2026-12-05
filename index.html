@@ -2,53 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="A networking student's personal homepage about streaming images with Python and comparing TCP and UDP.">
-  <title>Network notebook · A student's homepage</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8ff">
+  <meta name="description" content="Hu Shi studies big data at XJTLU. Explore projects in video streaming, distributed word counting and activity recognition from smartphone data.">
+  <title>Hu Shi · Network notebook</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./signal.js"></script>
+  <script defer src="./page.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Network notebook</a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#project">Project</a>
-      <a class="profile" href="https://github.com/2246885498-stack">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="mast">
+    <div class="wrap navbar">
+      <a class="brand" href="#top" aria-label="Hu Shi, home"><span class="monogram" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Hu Shi<span class="accent">.</span></span></a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#project">Project</a><a href="#toolkit">Toolkit</a></nav>
+      <div class="nav-actions"><a class="profile" href="https://github.com/2246885498-stack">GitHub</a><button id="theme-toggle" class="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden><span class="theme-icon" aria-hidden="true"></span></button></div>
+    </div>
   </header>
-  <main id="main" class="wrap">
-    <section id="about" class="hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <h1 id="headline">How a picture<br><em>travels.</em></h1>
-        <p>I’m a student studying computer networks. I like following an image from the program that sends it to the screen that displays it.</p>
-        <a class="project-link" href="#project">Explore my project <span aria-hidden="true">↓</span></a>
+  <main id="main">
+    <section id="about" class="wrap hero" aria-labelledby="intro">
+      <div class="intro">
+        <p class="eyebrow"><span class="cross" aria-hidden="true">✳</span> Big data student <span class="slash">/</span> XJTLU</p>
+        <h1 id="intro">Hi, I’m<br><em>Hu Shi.</em></h1>
+        <p class="bio">I study big data at Xi’an Jiaotong-Liverpool University. In one project I used phone sensor readings to tell walking from sitting. In another, I followed a video frame from one Python program to the next.</p>
+        <div class="actions"><a class="btn primary" href="#project">Explore my project</a><a class="text-link" href="https://github.com/2246885498-stack">My GitHub</a></div>
       </div>
-      <figure class="diagram" role="img" aria-label="Illustration of a picture moving from a sender to a receiver as a sequence of packets.">
-        <div class="route" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="station send" aria-hidden="true"><div class="station-bar"><span class="lamp"></span>Sender</div><div class="landscape"><i class="sun"></i><i class="ridge far"></i><i class="ridge near"></i></div></div>
-        <div class="station receive" aria-hidden="true"><div class="station-bar"><span class="lamp"></span>Receiver</div><div class="landscape"><i class="sun"></i><i class="ridge far"></i><i class="ridge near"></i></div></div>
+      <figure class="instrument" aria-labelledby="viz-title" aria-describedby="viz-note">
+        <div class="instrument-head">
+          <h2 class="viz-title" id="viz-title">Packet landscape</h2>
+          <div class="switcher" role="group" aria-label="Protocol illustration" hidden><button type="button" data-mode="tcp" aria-pressed="true">TCP</button><button type="button" data-mode="udp" aria-pressed="false">UDP</button></div>
+        </div>
+        <div class="plot">
+          <canvas id="packet-canvas" aria-hidden="true"></canvas>
+          <span class="axis src">Sender</span><span class="axis dst">Receiver</span>
+          <noscript><p class="fallback">TCP sends an ordered byte stream. UDP sends individual datagrams.</p></noscript>
+        </div>
+        <figcaption class="instrument-foot"><span id="viz-note" aria-live="polite"><i class="legend-dot"></i>TCP illustration · ordered byte stream</span><button id="motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" hidden><span aria-hidden="true" class="pause-symbol"></span></button></figcaption>
       </figure>
     </section>
-
-    <section id="project" class="project" aria-labelledby="project-title">
-      <div class="project-intro">
-        <h2 id="project-title">Streaming a video<br>in Python</h2>
-        <p>I sent the same short clip using TCP and UDP, then looked at the traffic in Wireshark. I wanted to see what each receiver had to do before it could show a frame.</p>
+    <div class="project-band">
+      <section id="project" class="wrap project" aria-labelledby="project-title">
+        <div class="project-story">
+          <p class="eyebrow"><span class="shortline" aria-hidden="true"></span> Featured project <span class="slash">/</span> CSI205TC</p>
+          <h2 id="project-title">One clip,<br><em>two protocols.</em></h2>
+          <p>I streamed the same ten-second clip over TCP and UDP on my computer. The interesting part was at the receiver. With TCP I had to find the end of each image in a stream of bytes. With UDP I had to put the pieces back together.</p>
+        </div>
+        <div class="results">
+          <h3>Frames that made it through</h3>
+          <p class="measure-note">Verified JPEG frames · local loopback test</p>
+          <div class="bar-block"><div class="bar-label"><span>TCP</span><span><b>600</b> / 600</span></div><div class="track" aria-hidden="true"><span style="--fill:100%"></span></div></div>
+          <div class="bar-block udp"><div class="bar-label"><span>UDP</span><span><b>531</b> / 600</span></div><div class="track" aria-hidden="true"><span style="--fill:88.5%"></span></div></div>
+          <p class="result-note">I checked each decoded frame against the sender’s log using its JPEG size and CRC32.</p>
+        </div>
+      </section>
+    </div>
+    <section id="toolkit" class="wrap toolkit" aria-labelledby="tools-title">
+      <div class="toolkit-intro">
+        <p class="eyebrow"><span class="shortline" aria-hidden="true"></span> Toolkit</p>
+        <h2 id="tools-title">What I <em>use.</em></h2>
+        <p class="toolkit-note">I like to start with something I can check by hand. Before running a word count on thousands of log entries, I counted “café” in two short files and checked that both programs found it twice.</p>
       </div>
-      <div class="protocols">
-        <article>
-          <h3><span class="flow tcp" aria-hidden="true"></span>TCP</h3>
-          <p>TCP delivers an ordered stream of bytes. My receiver needs to know where one picture ends before it can begin decoding the next.</p>
-        </article>
-        <article>
-          <h3><span class="flow udp" aria-hidden="true"></span>UDP</h3>
-          <p>UDP delivers individual datagrams. When a picture spans several of them, a single missing piece can prevent the receiver from displaying that picture.</p>
-        </article>
-      </div>
+      <dl class="tools-list">
+        <div>
+          <dt>Distributed processing</dt>
+          <dd class="tool-names">Hadoop MapReduce <span>·</span> Apache Spark</dd>
+          <dd class="tool-example">I wrote the same word count twice and timed both jobs on the same event logs.</dd>
+        </div>
+        <div>
+          <dt>Checking data</dt>
+          <dd class="tool-names">Python <span>·</span> NumPy</dd>
+          <dd class="tool-example">I checked each sensor sample for 561 finite values and made sure the training and test sets contained different people.</dd>
+        </div>
+        <div>
+          <dt>Machine learning</dt>
+          <dd class="tool-names">PySpark <span>·</span> Spark MLlib</dd>
+          <dd class="tool-example">I trained a random forest to recognise six activities and used a confusion matrix to see which ones it mixed up.</dd>
+        </div>
+        <div>
+          <dt>Video streaming</dt>
+          <dd class="tool-names">OpenCV <span>·</span> Python sockets</dd>
+          <dd class="tool-example">I encoded each video frame as a JPEG, sent it over TCP or UDP and checked which frames the receiver could decode.</dd>
+        </div>
+        <div>
+          <dt>Network diagnostics</dt>
+          <dd class="tool-names">Wireshark <span>·</span> nslookup <span>·</span> ping <span>·</span> tracert</dd>
+          <dd class="tool-example">I looked up my site’s IP addresses, timed the replies and found the HTTPS connection in a packet capture.</dd>
+        </div>
+        <div>
+          <dt>Web development</dt>
+          <dd class="tool-names">HTML &amp; CSS <span>·</span> JavaScript <span>·</span> GitHub Pages</dd>
+          <dd class="tool-example">This page uses HTML and CSS for the layout and a small JavaScript canvas animation for the packet paths.</dd>
+        </div>
+      </dl>
     </section>
   </main>
-  <footer class="foot wrap"><span>Network notebook</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <footer class="wrap foot"><span>Hu Shi <span class="slash">/</span> Network notebook</span><a href="https://github.com/2246885498-stack">easyeasy15 on GitHub</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
